@@ -1,0 +1,18 @@
+# EmployeeHub (Next.js + Strapi, TypeScript)
+
+## Run it
+1. Backend: cd employee-backend, npm install, npm run develop (http://localhost:1337/admin)
+2. Frontend: cd employee-frontend, npm install, npm run dev (http://localhost:3000)
+
+## Environment (employee-frontend/.env.local)
+STRAPI_URL=http://127.0.0.1:1337
+STRAPI_API_TOKEN=<Full access API token from Strapi>
+
+## Features
+- App Router pages, dynamic route /employees/[id]
+- Server and Client Components
+- CRUD API routes at /api/employees
+- External API: JSONPlaceholder users
+- React Hook Form + Zod validation
+- Login/logout with Strapi auth (httpOnly cookie)
+- Strapi 5 backend with an Employee content type

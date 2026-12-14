@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "employees",
+  "info": {
+    "singularName": "employee",
+    "pluralName": "employees",
+    "displayName": "Employee"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 50,
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "phone": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 10,
+      "required": true
+    },
+    "department": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "HR",
+        "IT",
+        "Finance",
+        "Sales"
+      ]
+    },
+    "designation": {
+      "type": "string",
+      "required": true
+    },
+    "salary": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "joiningDate": {
+      "type": "date",
+      "required": true
+    },
+    "employeeStatus": {
+      "type": "enumeration",
+      "required": true,
+      "default": "Active",
+      "enum": [
+        "Active",
+        "Inactive"
+      ]
+    }
+  }
+}
