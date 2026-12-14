@@ -1,7 +1,10 @@
 import { Users, UserCheck, UserX } from "lucide-react";
 import { getEmployees } from "@/lib/strapi";
+import DepartmentChart from "@/components/dashboard/DepartmentChart";
 
 export const metadata = { title: "Dashboard" };
+
+const departments = ["HR", "IT", "Finance", "Sales"];
 
 export default async function DashboardPage() {
   const employees = await getEmployees();
@@ -14,6 +17,12 @@ export default async function DashboardPage() {
     { label: "Active", value: active, icon: UserCheck, color: "text-success bg-green-50" },
     { label: "Inactive", value: inactive, icon: UserX, color: "text-danger bg-red-50" },
   ];
+
+  // [{ name: "IT", value: 3 }, ...]
+  const byDepartment = departments.map((name) => ({
+    name,
+    value: employees.filter((e) => e.department === name).length,
+  }));
 
   return (
     <div className="space-y-6">
@@ -38,6 +47,11 @@ export default async function DashboardPage() {
           </div>
         ))}
       </div>
+
+      <section className="rounded-xl border border-border bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-ink">Employees by department</h2>
+        <DepartmentChart data={byDepartment} />
+      </section>
     </div>
   );
 }

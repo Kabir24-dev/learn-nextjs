@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
 export const TOKEN_COOKIE = "auth_token";
 export const USER_COOKIE = "auth_user";
@@ -18,4 +19,16 @@ export async function getSession() {
   const username = store.get(USER_COOKIE)?.value;
   if (!token || !username) return null;
   return { username };
+}
+
+// For API routes: returns a 401 response if nobody is logged in, otherwise null
+export async function requireSession() {
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json(
+      { message: "Please log in first" },
+      { status: 401 }
+    );
+  }
+  return null;
 }

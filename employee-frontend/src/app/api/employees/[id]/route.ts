@@ -5,11 +5,14 @@ import {
   StrapiError,
   updateEmployee,
 } from "@/lib/strapi";
+import { requireSession } from "@/lib/auth";
 
 type Context = { params: Promise<{ id: string }> };
 
-// GET /api/employees/:id
 export async function GET(_request: Request, { params }: Context) {
+  const denied = await requireSession();
+  if (denied) return denied;
+
   try {
     const { id } = await params;
     const employee = await getEmployee(id);
@@ -22,8 +25,10 @@ export async function GET(_request: Request, { params }: Context) {
   }
 }
 
-// PUT /api/employees/:id
 export async function PUT(request: Request, { params }: Context) {
+  const denied = await requireSession();
+  if (denied) return denied;
+
   try {
     const { id } = await params;
     const body = await request.json();
@@ -34,8 +39,10 @@ export async function PUT(request: Request, { params }: Context) {
   }
 }
 
-// DELETE /api/employees/:id
 export async function DELETE(_request: Request, { params }: Context) {
+  const denied = await requireSession();
+  if (denied) return denied;
+
   try {
     const { id } = await params;
     await deleteEmployee(id);

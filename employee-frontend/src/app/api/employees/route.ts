@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { createEmployee, getEmployees, StrapiError } from "@/lib/strapi";
+import { requireSession } from "@/lib/auth";
 
-// GET /api/employees  → list all
 export async function GET() {
+  const denied = await requireSession();
+  if (denied) return denied;
+
   try {
     const employees = await getEmployees();
     return NextResponse.json(employees);
@@ -11,8 +14,10 @@ export async function GET() {
   }
 }
 
-// POST /api/employees  → create one
 export async function POST(request: Request) {
+  const denied = await requireSession();
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const employee = await createEmployee(body);
