@@ -7,7 +7,7 @@ export const metadata = { title: "Dashboard" };
 const departments = ["HR", "IT", "Finance", "Sales"];
 
 export default async function DashboardPage() {
-  const employees = await getEmployees();
+  const employees = await getEmployees(); 
   const total = employees.length;
   const active = employees.filter((e) => e.employeeStatus === "Active").length;
   const inactive = total - active;
